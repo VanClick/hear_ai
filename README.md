@@ -48,7 +48,6 @@ source venv/bin/activate  # Linux/Mac
 
 3. **安装依赖**
 ```bash
-cd hear_ai
 pip install -r requirements.txt
 ```
 
@@ -58,14 +57,19 @@ cp .env.example .env
 # 编辑 .env 文件，填入你的API密钥和配置信息
 ```
 
-5. **启动服务**
+5. **创建必要目录**
+```bash
+mkdir -p uploads logs static/tts
+```
+
+6. **启动服务**
 ```bash
 python main.py
 # 或使用uvicorn
 uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-6. **访问API文档**
+7. **访问API文档**
 - Swagger文档: http://localhost:8000/docs
 - ReDoc文档: http://localhost:8000/redoc
 
@@ -129,9 +133,13 @@ hear_ai/
 │   │   └── redis_cache.py     # Redis缓存
 │   └── models/            # 数据模型
 │       └── __init__.py
-├── tests/                 # 测试文件
+├── config/                # 配置文件
 ├── logs/                  # 日志文件
+├── static/                # 静态文件（TTS音频）
+├── tests/                 # 测试文件
+├── uploads/               # 文件上传目录
 ├── requirements.txt       # 项目依赖
+├── .env                   # 环境变量（运行时生成）
 ├── .env.example          # 环境变量示例
 ├── .gitignore            # Git忽略文件
 └── main.py               # 应用入口
